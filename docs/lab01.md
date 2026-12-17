@@ -13,6 +13,11 @@
 - ผลทางกฎหมายและการกำกับดูแล: Knight ยอมจ่ายค่าปรับ 12 ล้านดอลลาร์ให้ SEC และต้องจ้างที่ปรึกษาอิสระตรวจสอบระบบควบคุมทั้งหมด นี่เป็น การบังคับใช้กฎ Market Access Rule ครั้งแรกของ SEC โดย SEC พบว่า Knight ไม่มีระบบควบคุมและขั้นตอนที่เพียงพอสำหรับการ deploy และทดสอบโค้ดของ router 
 - บทเรียนต่อวงการซอฟต์แวร์: ระบบภายในส่งอีเมลเตือน 97 ฉบับก่อนตลาดเปิด แต่ไม่มีใครลงมือแก้ แสดงว่าความเสียหายป้องกันได้ถ้ามีกระบวนการทดสอบและติดตามการ deploy ที่ดี
 
+แหล่งอ้างอิง 
+- SEC Press Release 2013-222: https://www.sec.gov/news/press-release/2013-222
+- SEC Order (Release No. 34-70694): http://www.sec.gov/litigation/admin/2013/34-70694.pdf
+- WilmerHale Client Alert: https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million
+
 ## 3 Error, Defect และ Failure
 
 รอเขียน
