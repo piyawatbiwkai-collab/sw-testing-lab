@@ -18,6 +18,8 @@
 - SEC Order (Release No. 34-70694): http://www.sec.gov/litigation/admin/2013/34-70694.pdf
 - WilmerHale Client Alert: https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million
 
+- ใช้ AI ช่วยค้นหาข้อมูลและร่างข้อความ
+
 ## 3 Error, Defect และ Failure
 
 รอเขียน
