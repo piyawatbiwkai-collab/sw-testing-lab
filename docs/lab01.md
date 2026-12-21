@@ -1,18 +1,18 @@
 # นักสืบ Software Failure
 
-ระบบที่เลือก (ชื่อระบบและปีที่เกิดเหตุ)
+ระบบที่เลือก Knight capital 2012 (วันที่ 1 สิงหาคม 2012)
 
 ## 1 เกิดอะไรขึ้น
-
+```txt
 วันที่เกิดเหตุ: 1 สิงหาคม ค.ศ. 2012 ช่วงเปิดตลาดหลักทรัพย์นิวยอร์ก เวลา 09:30 – 10:15 น. ตามเวลาท้องถิ่นสหรัฐฯ รวมระยะเวลาประมาณ 45 นาที (อ้างอิง: U.S. SEC Release No. 70694, 2013)
 
 เหตุการณ์โดยสรุป:
 ก่อนตลาดหุ้นเปิดทำการในวันที่ 1 สิงหาคม 2012 ทีมวิศวกรของบริษัท Knight Capital Group ได้อัปเดตซอฟต์แวร์ส่งคำสั่งซื้อขายอัตโนมัติตัวใหม่ (SMARS) ลงบนเซิร์ฟเวอร์ทั้งหมด 8 เครื่อง แต่เป็นการติดตั้งด้วยมือ (Manual Deployment) จึงอัปเดตสำเร็จเพียง 7 เครื่อง และพลาดลืมอัปเดตไป 1 เครื่อง ทำให้เซิร์ฟเวอร์เครื่องที่ 8 ยังรันโค้ดเวอร์ชันเก่าอยู่ (อ้างอิง: U.S. SEC Release No. 70694, 2013)
 
 โค้ดเวอร์ชันใหม่ได้นำตัวแปรควบคุมสถานะ (Flag) ตัวเดิมที่เคยเลิกใช้ไปแล้วกลับมาเปิดใช้งานซ้ำ แต่บนเซิร์ฟเวอร์เครื่องที่ 8 ยังมีโค้ดเก่าที่เลิกใช้งานแล้ว (Dead Code) ค้างอยู่และไม่ได้ลบทิ้ง เมื่อตลาดเปิดทำการในเวลา 09:30 น. คำสั่งซื้อขายที่ส่งเข้าเครื่องที่ 8 จึงไปกระตุ้นโค้ดเก่าให้ทำงานโดยไม่ตั้งใจ ส่งผลให้ระบบรัวคำสั่งซื้อหุ้นในราคาสูงแล้วขายออกในราคาต่ำผิดปกติมากกว่า 4 ล้านรายการ ในหุ้นจำนวน 154 ตัว ตลอดเวลา 45 นาที ก่อนที่ทีมงานจะตรวจพบและปิดระบบลงได้ (อ้างอิง: U.S. SEC Release No. 70694, 2013)
+```
 
-แหล่งอ้างอิง:
-- U.S. Securities and Exchange Commission (SEC). (2013). In the Matter of Knight Capital Americas LLC (Exchange Act Release No. 70694, October 16, 2013).
+
 
 ## 2 ผลกระทบ
 - ผลกระทบทางการเงิน: ในช่วง 45 นาทีแรกของการซื้อขายวันที่ 1 ส.ค. 2012 ระบบส่งคำสั่งเกิน 4 ล้านรายการเพื่อทำตามคำสั่งลูกค้าเพียง 212 รายการ ทำให้ Knight ซื้อขายหุ้นกว่า 397 ล้านหุ้น ถือสถานะที่ไม่ต้องการมูลค่าหลายพันล้านดอลลาร์ และขาดทุนจากการเทรดเกิน 460 ล้านดอลลาร์
@@ -21,12 +21,8 @@
 - ผลทางกฎหมายและการกำกับดูแล: Knight ยอมจ่ายค่าปรับ 12 ล้านดอลลาร์ให้ SEC และต้องจ้างที่ปรึกษาอิสระตรวจสอบระบบควบคุมทั้งหมด นี่เป็น การบังคับใช้กฎ Market Access Rule ครั้งแรกของ SEC โดย SEC พบว่า Knight ไม่มีระบบควบคุมและขั้นตอนที่เพียงพอสำหรับการ deploy และทดสอบโค้ดของ router 
 - บทเรียนต่อวงการซอฟต์แวร์: ระบบภายในส่งอีเมลเตือน 97 ฉบับก่อนตลาดเปิด แต่ไม่มีใครลงมือแก้ แสดงว่าความเสียหายป้องกันได้ถ้ามีกระบวนการทดสอบและติดตามการ deploy ที่ดี
 
-แหล่งอ้างอิง 
-- SEC Press Release 2013-222: https://www.sec.gov/news/press-release/2013-222
-- SEC Order (Release No. 34-70694): http://www.sec.gov/litigation/admin/2013/34-70694.pdf
-- WilmerHale Client Alert: https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million
 
-- ใช้ AI ช่วยค้นหาข้อมูลและร่างข้อความ
+
 
 ## 3 Error, Defect และ Failure
 
@@ -46,11 +42,7 @@ Defect นี้หลุดรอดจากฝั่งซ้ายของ 
 
 ---
 
-**แหล่งอ้างอิง (สำหรับหัวข้อ 4):**
-- U.S. Securities and Exchange Commission (SEC), *Order Instituting Administrative and Cease-and-Desist Proceedings (Release No. 34-70694)*, 16 ตุลาคม 2013 (อ้างอิงส่วนข้อเท็จจริงย่อหน้า ¶14 เรื่องการแก้โค้ด Power Peg ปี 2005, การขาดวงเงินจำกัดระดับบริษัท และกระบวนการ Deployment)
 
-**การระบุการใช้ AI:**
-- ใช้ AI (Gemini) ช่วยจัดโครงสร้างประโยคและเรียบเรียงคำอธิบายให้ตรงกับชื่อขั้นตอนฝั่งซ้ายของ V-Model ในสไลด์การสอน โดยตรวจสอบข้อเท็จจริงทั้งหมดเทียบกับเอกสารต้นทางของ SEC (2013) และคอมเมนต์รีวิวจากเพื่อนร่วมกลุ่มแล้ว
 
 ## 5 การทดสอบระดับใดควรจับได้
 
@@ -62,8 +54,20 @@ Defect นี้หลุดรอดจากฝั่งซ้ายของ 
 
 กลุ่มเรามองว่า UAT ไม่น่าจับได้ เพราะ UAT ตรวจว่าระบบตรงกับความต้องการทางธุรกิจ ซึ่งตัว requirement ไม่ได้ผิด ส่วนที่ยืนยันว่าการตรวจ Deployment ได้ผลจริงคือ SEC ระบุว่าถ้ามีขั้นตอนเขียนไว้ให้ double-check การ deploy ก็น่าจะพบเครื่องที่ตกหล่นและป้องกันเหตุการณ์นี้ได้ นอกจากนี้ยังมีอีเมลแจ้ง error ถึง 97 ฉบับตั้งแต่ 08:01 น. ET แต่ไม่มีใครลงมือแก้ (SEC, 2013)
 
-แหล่งอ้างอิง
+## แหล่งอ้างอิง
 - U.S. Securities and Exchange Commission. (2013). *In the Matter of Knight Capital Americas LLC* (Exchange Act Release No. 70694). https://www.sec.gov/litigation/admin/2013/34-70694.pdf
 - U.S. Securities and Exchange Commission. (2013, October 16). *SEC Charges Knight Capital With Violations of Market Access Rule* (Press Release 2013-222). https://www.sec.gov/news/press-release/2013-222
+- https://www.sec.gov/newsroom/press-releases/2013-222
+- https://contracts.justia.com/companies/kcg-holdings-inc-18985/contract/555902/
+- U.S. Securities and Exchange Commission (SEC), *Order Instituting Administrative and Cease-and-Desist Proceedings (Release No. 34-70694)*, 16 ตุลาคม 2013 (อ้างอิงส่วนข้อเท็จจริงย่อหน้า ¶14 เรื่องการแก้โค้ด Power Peg ปี 2005, การขาดวงเงินจำกัดระดับบริษัท และกระบวนการ Deployment)
+- SEC Press Release 2013-222: https://www.sec.gov/news/press-release/2013-222
+- SEC Order (Release No. 34-70694): http://www.sec.gov/litigation/admin/2013/34-70694.pdf
+- WilmerHale Client Alert: https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million
+- U.S. Securities and Exchange Commission (SEC). (2013). In the Matter of Knight Capital Americas LLC (Exchange Act Release No. 70694, October 16, 2013).
 
-การใช้ AI: ใช้ Claude ช่วยค้นแหล่งอ้างอิงและเรียบเรียงคร่าวๆ ทำเป็นสไลด์นำเสนอเพื่อเอามาเขียนเองอีกที
+
+## การใช้ AI: 
+- ใช้ Claude ช่วยค้นแหล่งอ้างอิงและเรียบเรียงคร่าวๆ ทำเป็นสไลด์นำเสนอเพื่อเอามาเขียนเองอีกที ในหัวข้อที่ 5 
+- กลุ่มใช้ AI อยู่ 2 เรื่องคือ ค้นหา software ที่มีความผิดพลาดและหาแหล่งอ้างอิง กับให้สอนในเรื่องของการหา Error, Defect, Failure ในหัวข้อที่ 3 
+- ใช้ AI (Gemini) ช่วยจัดโครงสร้างประโยคและเรียบเรียงคำอธิบายให้ตรงกับชื่อขั้นตอนฝั่งซ้ายของ V-Model ในสไลด์การสอน โดยตรวจสอบข้อเท็จจริงทั้งหมดเทียบกับเอกสารต้นทางของ SEC (2013) และคอมเมนต์รีวิวจากเพื่อนร่วมกลุ่มแล้ว
+- ใช้ AI ช่วยค้นหาข้อมูลและร่างข้อความ
